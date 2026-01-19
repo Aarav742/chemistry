@@ -3,675 +3,686 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rutherford Atomic Model - Class 9 Complete Project</title>
+    <title>Rutherford's Model - Complete Class 9 Project</title>
     <style>
-        /* --- RESET & VARIABLES --- */
-        :root {
-            --primary-color: #2c3e50; /* NCERT Blue/Dark */
-            --secondary-color: #2980b9; /* Science Blue */
-            --accent-color: #e67e22; /* Energetic Orange */
-            --gold-color: #f1c40f; /* Gold Foil */
-            --danger-color: #c0392b;
-            --success-color: #27ae60;
-            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            --slide-bg: #ffffff;
-            --shadow: 0 10px 30px rgba(0,0,0,0.15);
-            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            --font-heading: 'Georgia', serif;
-        }
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: var(--font-main);
-            background: var(--bg-gradient);
+            font-family: 'Poppins', sans-serif;
+            background: #2c3e50;
             height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             overflow: hidden;
-            color: var(--primary-color);
         }
 
-        /* --- PRESENTATION CONTAINER --- */
-        #presentation {
-            width: 90vw;
-            max-width: 1200px;
-            height: 85vh;
-            background: var(--slide-bg);
-            border-radius: 15px;
-            box-shadow: var(--shadow);
+        /* --- PRESENTATION WRAPPER --- */
+        .presentation-wrapper {
+            width: 100%;
+            max-width: 1400px;
+            aspect-ratio: 16/9;
+            background: white;
             position: relative;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+            border-radius: 12px;
             overflow: hidden;
-            border: 8px solid white;
+            border: 1px solid #333;
         }
 
-        /* --- SLIDES --- */
+        /* --- FANCY BACKGROUND STYLES --- */
+        /* Generic Slide Background - Soft Modern Gradient */
         .slide {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
+            padding: 40px 70px;
             opacity: 0;
             visibility: hidden;
-            transition: all 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
-            padding: 40px 60px;
+            transform: scale(0.95);
+            transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
             display: flex;
             flex-direction: column;
-            overflow-y: auto; /* Scroll if text is long */
+            justify-content: center;
+            
+            /* FANCY BACKGROUND */
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+        }
+
+        /* Title Slide Background - Vibrant Gradient */
+        .title-slide {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            justify-content: center;
+            align-items: center;
         }
 
         .slide.active {
             opacity: 1;
             visibility: visible;
             transform: scale(1);
+            z-index: 10;
         }
-        .slide:not(.active) { transform: scale(0.95); }
 
         /* --- TYPOGRAPHY --- */
-        h1 {
-            font-family: var(--font-heading);
-            font-size: 2.8rem;
-            color: var(--primary-color);
-            margin-bottom: 20px;
-            border-bottom: 4px solid var(--accent-color);
+        h1 { 
+            font-size: 3.5rem; 
+            color: #1e3a8a; 
+            margin-bottom: 15px; 
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        /* Title slide h1 override */
+        .title-slide h1 { color: white; font-size: 4.5rem; text-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+
+        h2 { 
+            font-size: 2.2rem; 
+            color: #c0392b; 
+            margin-bottom: 25px; 
+            border-bottom: 4px solid #8e44ad;
             display: inline-block;
             padding-bottom: 5px;
         }
-        h2 {
-            font-size: 1.8rem;
-            color: var(--secondary-color);
-            margin-bottom: 15px;
-        }
-        h3 { font-size: 1.4rem; color: var(--primary-color); margin-bottom: 10px; }
-        p { font-size: 1.1rem; line-height: 1.6; margin-bottom: 15px; }
-        ul { margin-bottom: 20px; padding-left: 20px; }
-        li { font-size: 1.1rem; margin-bottom: 8px; }
-
-        /* --- LAYOUT UTILITIES --- */
-        .split-layout { display: flex; gap: 40px; height: 100%; align-items: center; }
-        .left-col { flex: 1; }
-        .right-col { flex: 1; display: flex; justify-content: center; align-items: center; }
-        .highlight { background: rgba(241, 196, 15, 0.3); padding: 0 5px; font-weight: bold; }
         
-        /* Table Style for Comparison */
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; font-size: 1rem; }
-        th { background-color: var(--secondary-color); color: white; }
-        tr:nth-child(even) { background-color: #f2f2f2; }
+        h3 { font-size: 1.4rem; color: #2c3e50; margin-bottom: 10px; font-weight: 700; }
+        p, li { font-size: 1.1rem; line-height: 1.6; color: #333; margin-bottom: 12px; }
+        ul { margin-left: 20px; list-style-type: none; }
+        
+        /* --- GLASSMORPHISM CARDS (For "Fancy" look) --- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
 
-        /* --- DIAGRAM CSS ART --- */
-        .diagram-box {
+        /* --- ANIMATION CLASSES --- */
+        .anim-up { opacity: 0; transform: translateY(40px); transition: all 0.6s ease; }
+        .slide.active .anim-up { opacity: 1; transform: translateY(0); }
+        
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+        .delay-5 { transition-delay: 0.5s; }
+
+        /* --- SPECIFIC DIAGRAM STYLES (USER REQUESTED) --- */
+        .diagram-flex {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
             width: 100%;
-            height: 350px;
-            background: #f8f9fa;
-            border: 2px dashed #bdc3c7;
-            border-radius: 10px;
+            height: 300px;
+        }
+
+        /* The Nucleus Cluster */
+        .nucleus-group {
             position: relative;
+            width: 180px;
+            height: 180px;
+            animation: pulse 3s infinite;
+        }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        .p-ball { /* Proton */
+            position: absolute;
+            width: 40px; height: 40px;
+            background: radial-gradient(circle at 30% 30%, #ff4d4d, #990000);
+            border-radius: 50%;
+            box-shadow: inset -3px -3px 5px rgba(0,0,0,0.2);
+        }
+        .n-ball { /* Neutron */
+            position: absolute;
+            width: 40px; height: 40px;
+            background: radial-gradient(circle at 30% 30%, #3b82f6, #1e3a8a);
+            border-radius: 50%;
+            box-shadow: inset -3px -3px 5px rgba(0,0,0,0.2);
+        }
+        .p1 { top: 20px; left: 40px; z-index: 2; }
+        .n1 { top: 30px; left: 70px; z-index: 1; }
+        .p2 { top: 60px; left: 30px; z-index: 3; }
+        .n2 { top: 80px; left: 90px; z-index: 2; }
+        .p3 { top: 100px; left: 50px; z-index: 1; }
+        .n3 { top: 50px; left: 110px; z-index: 1; }
+        
+        /* The Alpha Particle */
+        .alpha-particle-visual {
+            position: relative;
+            width: 100px;
+            height: 100px;
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: hidden;
         }
-        .caption { text-align: center; font-size: 0.9rem; color: #7f8c8d; margin-top: 5px; font-style: italic; }
+        .alpha-circle {
+            width: 80px; height: 80px;
+            background: #fff;
+            border: 4px solid #333;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #e11d48;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .alpha-plus { margin: 2px; }
+        .arrow-right { font-size: 40px; color: #333; margin: 0 20px; }
 
-        /* 1. Gold Foil Experiment Diagram */
-        .foil-experiment { position: relative; width: 100%; height: 100%; }
-        .source {
-            position: absolute; left: 10%; top: 50%; width: 30px; height: 30px;
-            background: #e74c3c; border-radius: 50%; box-shadow: 0 0 10px rgba(231, 76, 60, 0.5);
+        /* --- OTHER DIAGRAMS --- */
+        .gold-foil-box {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            position: relative;
+            height: 250px;
+            width: 80%;
+            margin: 0 auto;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
         }
-        .source::after { content: "α-Source"; position: absolute; bottom: -25px; left: -15px; font-size: 0.8rem; font-weight: bold;}
+        .foil-strip {
+            width: 4px; height: 80%; background: gold;
+            position: absolute; left: 50%; top: 10%;
+            box-shadow: 0 0 10px orange;
+        }
+        .particle-dot {
+            width: 10px; height: 10px; background: #e11d48; border-radius: 50%;
+            position: absolute;
+        }
+        .anim-move { animation: moveAcross 3s infinite linear; }
+        @keyframes moveAcross {
+            0% { left: 10%; top: 50%; }
+            100% { left: 90%; top: 50%; }
+        }
+
+        /* --- LAYOUT UTILS --- */
+        .split { display: flex; gap: 40px; align-items: center; height: 100%; }
+        .left { flex: 1; } .right { flex: 1; }
+        .full-center { text-align: center; }
         
-        .gold-foil {
-            position: absolute; left: 50%; top: 20%; height: 60%; width: 4px;
-            background: var(--gold-color); box-shadow: 0 0 8px var(--gold-color);
-        }
-        .gold-foil::after { content: "Au Foil"; position: absolute; top: -20px; left: -20px; font-size: 0.8rem; font-weight: bold;}
-
-        .zns-screen {
-            position: absolute; right: 10%; top: 20%; height: 60%; width: 4px;
-            background: #95a5a6; border-radius: 2px;
-        }
-        .zns-screen::after { content: "Screen"; position: absolute; top: -20px; left: -15px; font-size: 0.8rem; font-weight: bold;}
-
-        .alpha-p {
-            position: absolute; width: 8px; height: 8px; background: var(--primary-color); border-radius: 50%; opacity: 0;
-        }
-        @keyframes straight { 0% { left: 12%; top: 50%; opacity: 1; } 100% { left: 85%; top: 50%; opacity: 0; } }
-        @keyframes deflect-small { 0% { left: 12%; top: 40%; opacity: 1; } 60% { left: 50%; top: 40%; } 100% { left: 85%; top: 55%; opacity: 0; } }
-        @keyframes deflect-large { 0% { left: 12%; top: 55%; opacity: 1; } 40% { left: 50%; top: 55%; } 100% { left: 5%; top: 30%; opacity: 0; } }
-
-        .p1 { animation: straight 2s infinite linear; animation-delay: 0s; }
-        .p2 { animation: straight 2s infinite linear; animation-delay: 0.5s; }
-        .p3 { animation: deflect-small 2s infinite linear; animation-delay: 1.2s; }
-        .p4 { animation: deflect-large 3s infinite linear; animation-delay: 0.2s; }
-
-        /* 2. Rutherford Atom Diagram */
-        .rutherford-atom { position: relative; width: 300px; height: 300px; display: flex; justify-content: center; align-items: center; }
-        .nucleus {
-            width: 25px; height: 25px; background: radial-gradient(circle at 30% 30%, #e74c3c, #c0392b); border-radius: 50%; box-shadow: 0 0 15px #e74c3c; z-index: 10;
-        }
-        .orbit { position: absolute; border: 1px solid #3498db; border-radius: 50%; }
-        .o1 { width: 100px; height: 100px; transform: rotate(-20deg); }
-        .o2 { width: 180px; height: 180px; transform: rotate(45deg); }
-        .o3 { width: 260px; height: 260px; transform: rotate(-10deg); }
-        
-        .electron {
-            position: absolute; width: 10px; height: 10px; background: #2ecc71; border-radius: 50%; top: -5px; left: 50%; box-shadow: 0 0 5px #2ecc71;
+        /* Highlight Box */
+        .highlight {
+            background: linear-gradient(90deg, #e3f2fd, #bbdefb);
+            border-left: 5px solid #2196f3;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-weight: 500;
         }
 
-        .o1 .electron { animation: spin 1.5s linear infinite; }
-        .o2 .electron { animation: spin2 2.5s linear infinite; }
-        .o3 .electron { animation: spin3 3.5s linear infinite; }
-
-        @keyframes spin { from { transform: rotate(0deg) translateX(50px) rotate(0deg); } to { transform: rotate(360deg) translateX(50px) rotate(-360deg); } }
-        @keyframes spin2 { from { transform: rotate(0deg) translateX(90px) rotate(0deg); } to { transform: rotate(360deg) translateX(90px) rotate(-360deg); } }
-        @keyframes spin3 { from { transform: rotate(0deg) translateX(130px) rotate(0deg); } to { transform: rotate(360deg) translateX(130px) rotate(-360deg); } }
-
-        /* 3. Spiral Limitation Animation */
-        .spiral-container { width: 200px; height: 200px; position: relative; display: flex; justify-content: center; align-items: center; }
-        .spiral-atom-nuc { width: 20px; height: 20px; background: red; border-radius: 50%; }
-        .spiral-path {
-            position: absolute; width: 150px; height: 150px; border: 1px dashed #aaa; border-radius: 50%;
+        /* Navigation */
+        .controls {
+            position: absolute; bottom: 20px; right: 30px;
+            display: flex; gap: 10px; z-index: 100;
         }
-        .spiral-e {
-            position: absolute; top: 50%; left: 50%; width: 10px; height: 10px; background: blue; border-radius: 50%;
-            animation: spiral-fall 3s infinite linear;
-        }
-        @keyframes spiral-fall {
-            0% { transform: translate(-75px, 0); }
-            50% { transform: translate(-40px, 40px); }
-            100% { transform: translate(-2px, -2px); opacity: 0; }
-        }
-
-        /* --- CONTROLS --- */
-        .controls { position: absolute; bottom: 20px; right: 30px; display: flex; gap: 15px; z-index: 100; }
         .btn {
-            background: var(--primary-color); color: white; border: none; padding: 10px 20px;
-            border-radius: 5px; cursor: pointer; font-size: 1rem; transition: all 0.2s;
+            background: #8e44ad; color: white; border: none;
+            padding: 12px 25px; border-radius: 30px; cursor: pointer;
+            font-weight: bold; transition: 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
         }
-        .btn:hover { background: var(--secondary-color); transform: translateY(-2px); }
-        .progress-bar { position: absolute; bottom: 0; left: 0; height: 5px; background: var(--accent-color); width: 0%; transition: width 0.5s ease; }
-        .slide-number { position: absolute; bottom: 20px; left: 30px; font-size: 0.9rem; color: #7f8c8d; }
-
-        /* --- SPECIFIC STYLES --- */
-        .title-slide {
-            text-align: center; justify-content: center;
-            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), url('https://picsum.photos/seed/physics/1200/800.jpg');
-            background-size: cover; color: white; display: flex; flex-direction: column; align-items: center;
-        }
-        .title-slide h1 { color: var(--gold-color); border: none; font-size: 3.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-        .title-slide p { color: #ecf0f1; font-size: 1.5rem; }
-        .student-details { margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.3); padding-top: 20px; font-size: 1rem; }
-
-        .viva-card { background: #fff3cd; border-left: 5px solid #ffc107; padding: 15px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-        .viva-q { font-weight: bold; color: #856404; margin-bottom: 5px; }
-        .viva-a { color: #555; font-style: italic; }
+        .btn:hover { background: #e11d48; transform: translateY(-2px); }
         
-        .concept-box { background: #e8f4fd; padding: 15px; border-radius: 8px; border-left: 5px solid var(--secondary-color); margin-bottom: 15px; }
+        .progress-bar {
+            position: absolute; bottom: 0; left: 0; height: 6px;
+            background: #f1c40f; width: 0%; transition: width 0.3s;
+        }
+        
+        .slide-num {
+            position: absolute; bottom: 25px; left: 30px;
+            font-size: 0.9rem; color: #555;
+        }
 
-        img.stock-img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        /* Badge */
+        .ncert-badge {
+            background: #f39c12; color: white; padding: 5px 15px;
+            border-radius: 20px; font-size: 0.8rem; text-transform: uppercase;
+            display: inline-block; margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Viva Cards */
+        .viva-card {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid #e2e8f0;
+            padding: 15px; border-radius: 8px; margin-bottom: 10px;
+            cursor: pointer; transition: 0.2s; position: relative;
+        }
+        .viva-card:hover { transform: translateX(5px); border-color: #8e44ad; background: white; }
+        .viva-ans { display: none; margin-top: 10px; color: #2980b9; font-weight: 600; }
+        .viva-card:hover .viva-ans { display: block; }
+
+        /* Image Styling */
+        .rutherford-img-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+        .rutherford-img {
+            max-width: 100%;
+            border-radius: 10px;
+            border: 4px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            height: auto;
+        }
     </style>
 </head>
 <body>
 
-<div id="presentation">
-    
+<div class="presentation-wrapper">
+    <div class="progress-bar" id="progressBar"></div>
+
     <!-- SLIDE 1: Title -->
     <div class="slide active title-slide" id="slide-1">
-        <h1>Rutherford's Atomic Model</h1>
-        <p>The Discovery of the Nucleus</p>
-        <h3>Class 9 Science Project</h3>
-        <div class="student-details">
-            <p>Presented by: [Your Name] | Roll No: XX</p>
-        </div>
+        <span class="ncert-badge anim-up">NCERT Class 9 Science</span>
+        <h1 class="anim-up delay-1">Rutherford's Nuclear Model</h1>
+        <h2 class="anim-up delay-2" style="color: #f1c40f; border: none; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">Discovery of the Nucleus</h2>
+        <p class="anim-up delay-3" style="color: rgba(255,255,255,0.9); margin-top: 20px;">Physics Project • Chapter 4: Structure of the Atom</p>
+        <p class="anim-up delay-4" style="font-size: 0.9rem; margin-top: 40px; opacity: 0.8;">(Press ➔ to Start)</p>
     </div>
 
-    <!-- SLIDE 2: Roadmap -->
+    <!-- SLIDE 2: Table of Contents -->
     <div class="slide" id="slide-2">
-        <h2>Roadmap of the Atom</h2>
-        <p>Before we understand Rutherford, let's look at the journey of the atom.</p>
-        <div style="display: flex; justify-content: space-between; margin-top: 40px; text-align: center;">
-            <div style="flex: 1; border-right: 1px solid #ddd;">
-                <h3 style="color: #7f8c8d;">1803</h3>
-                <p><strong>Dalton</strong></p>
-                <p>Billiard Ball</p>
-            </div>
-            <div style="flex: 1; border-right: 1px solid #ddd;">
-                <h3 style="color: #7f8c8d;">1904</h3>
-                <p><strong>Thomson</strong></p>
-                <p>Plum Pudding</p>
-            </div>
-            <div style="flex: 1; border-right: 1px solid #ddd;">
-                <h3 style="color: var(--accent-color);">1911</h3>
-                <p><strong>Rutherford</strong></p>
-                <p>Nuclear Model</p>
-            </div>
-            <div style="flex: 1;">
-                <h3 style="color: #7f8c8d;">1913</h3>
-                <p><strong>Bohr</strong></p>
-                <p>Orbitals</p>
-            </div>
+        <h2 class="anim-up">Table of Contents</h2>
+        <div class="split">
+            <ul class="left anim-up">
+                <li class="delay-1" style="font-weight:600; color:#8e44ad;">1. Introduction to Atoms</li>
+                <li class="delay-2">2. Discovery of Subatomic Particles</li>
+                <li class="delay-3">3. J.J. Thomson's Limitations</li>
+                <li class="delay-4">4. Ernest Rutherford (Biography)</li>
+                <li class="delay-5">5. The Gold Foil Experiment</li>
+            </ul>
+            <ul class="right anim-up">
+                <li class="delay-1">6. Setup & Diagram</li>
+                <li class="delay-2">7. Alpha Particles Explained</li>
+                <li class="delay-3">8. Observations</li>
+                <li class="delay-4">9. Conclusions</li>
+                <li class="delay-5">10. The Nuclear Model & Limitations</li>
+            </ul>
         </div>
     </div>
 
-    <!-- SLIDE 3: Dalton's Model -->
+    <!-- SLIDE 3: Intro -->
     <div class="slide" id="slide-3">
-        <h2>1. Dalton's Atomic Theory</h2>
-        <div class="split-layout">
-            <div class="left-col">
-                <p>John Dalton proposed the first scientific theory of atoms in 1803.</p>
-                <ul>
-                    <li>Matter is made of tiny, indivisible particles called atoms.</li>
-                    <li>Atoms of a given element are identical in mass and properties.</li>
-                    <li>Atoms are solid spheres.</li>
-                </ul>
-                <div class="concept-box">
-                    <strong>Why it failed:</strong> Discovery of subatomic particles (Electron, Proton) proved atoms are divisible.
-                </div>
-            </div>
-            <div class="right-col">
-                <img src="https://picsum.photos/seed/billiard/400/400.jpg" class="stock-img" alt="Billiard Ball Model">
-                <div class="caption">Dalton: Solid Sphere Model</div>
-            </div>
+        <h2 class="anim-up">Background: Atoms</h2>
+        <div class="highlight anim-up delay-1">
+            <h3>What is an Atom?</h3>
+            <p>Atoms are the building blocks of matter. They are incredibly small.</p>
+        </div>
+        <div class="anim-up delay-2">
+            <p><strong>John Dalton (1808):</strong> Proposed that atoms were indivisible spheres.</p>
+            <p><strong>Later Discovery:</strong> Scientists discovered that atoms contain smaller subatomic particles.</p>
+        </div>
+        <div class="anim-up delay-3" style="text-align: center; font-size: 3rem; margin-top: 20px;">
+            ⚛️
         </div>
     </div>
 
-    <!-- SLIDE 4: Thomson's Model -->
+    <!-- SLIDE 4: Thomson Model -->
     <div class="slide" id="slide-4">
-        <h2>2. J.J. Thomson's Model (Plum Pudding)</h2>
-        <div class="split-layout">
-            <div class="left-col">
-                <p>J.J. Thomson discovered the electron in 1897.</p>
-                <ul>
-                    <li>An atom is a positively charged sphere.</li>
-                    <li>Electrons are embedded in it like seeds (plums) in a watermelon (pudding).</li>
-                    <li>The positive and negative charges balance the atom's neutrality.</li>
-                </ul>
-                <div class="concept-box">
-                    <strong>Why it failed:</strong> Could not explain how electrons were arranged or the existence of a nucleus.
+        <h2 class="anim-up">J.J. Thomson's Model (Plum Pudding)</h2>
+        <div class="split">
+            <div class="left anim-up">
+                <p>J.J. Thomson discovered the <strong>Electron (e⁻)</strong>.</p>
+                <p>He proposed that an atom is a positively charged sphere with electrons embedded in it, like seeds in a watermelon or plums in a pudding.</p>
+                <div class="highlight delay-1">
+                    <strong>Drawback:</strong> It could not explain the arrangement of electrons or the results of later experiments (Rutherford's experiment).
                 </div>
             </div>
-            <div class="right-col">
-                 <!-- CSS Plum Pudding -->
-                 <div style="width: 250px; height: 250px; background: #fceabb; border-radius: 50%; position: relative; box-shadow: inset 0 0 20px rgba(0,0,0,0.1); display: flex; justify-content: center; align-items: center;">
-                    <div style="width: 12px; height: 12px; background: #333; border-radius: 50%; position: absolute; top: 20%; left: 30%;"></div>
-                    <div style="width: 12px; height: 12px; background: #333; border-radius: 50%; position: absolute; top: 60%; left: 70%;"></div>
-                    <div style="width: 12px; height: 12px; background: #333; border-radius: 50%; position: absolute; top: 40%; left: 60%;"></div>
-                    <div style="width: 12px; height: 12px; background: #333; border-radius: 50%; position: absolute; top: 70%; left: 30%;"></div>
-                    <div style="width: 12px; height: 12px; background: #333; border-radius: 50%; position: absolute; top: 20%; left: 70%;"></div>
+            <div class="right anim-up delay-2" style="display:flex; justify-content:center;">
+                <div style="width: 200px; height: 200px; background: #ffe4e1; border-radius: 50%; position: relative; display: flex; justify-content: center; align-items: center; border: 2px solid #333;">
+                    <span style="font-weight:bold; color:#d63384;">+</span>
+                    <div style="position: absolute; top: 30px; left: 60px; width: 10px; height: 10px; background: black; border-radius: 50%;"></div>
+                    <div style="position: absolute; bottom: 40px; right: 50px; width: 10px; height: 10px; background: black; border-radius: 50%;"></div>
+                    <div style="position: absolute; top: 80px; left: 30px; width: 10px; height: 10px; background: black; border-radius: 50%;"></div>
                 </div>
-                <div class="caption">Plum Pudding Model</div>
             </div>
         </div>
     </div>
 
-    <!-- SLIDE 5: Who was Rutherford? -->
+    <!-- SLIDE 5: Rutherford Bio (FIXED IMAGE) -->
     <div class="slide" id="slide-5">
-        <h2>Ernest Rutherford (1871-1937)</h2>
-        <div class="split-layout">
-            <div class="left-col">
-                <p>Known as the <span class="highlight">"Father of Nuclear Physics"</span>.</p>
-                <ul>
-                    <li>Nobel Prize winner in Chemistry (1908) for radioactive decay.</li>
-                    <li>Conducted the famous experiment at the University of Manchester.</li>
-                    <li>Mentored scientists like Niels Bohr and James Chadwick.</li>
-                </ul>
+        <h2 class="anim-up">Ernest Rutherford (1871-1937)</h2>
+        <div class="split">
+            <div class="left anim-up">
+                <div class="glass-card">
+                    <!-- Added onerror handler to prevent broken images -->
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Sir_Ernest_Rutherford_LCCN2014716719_-_restoration1.jpg/250px-Sir_Ernest_Rutherford_LCCN2014716719_-_restoration1.jpg" alt="Ernest Rutherford"
+                         class="rutherford-img"
+                         onerror="this.src='https://via.placeholder.com/300x350/8e44ad/ffffff?text=Photo+Not+Loaded';this.style.background='#8e44ad';">
+                </div>
             </div>
-            <div class="right-col">
-                <img src="https://picsum.photos/seed/scientist/400/500.jpg" class="stock-img" alt="Ernest Rutherford Portrait">
-                <div class="caption">Ernest Rutherford</div>
+            <div class="right anim-up delay-1">
+                <ul style="list-style-type: disc;">
+                    <li>Known as the "Father of Nuclear Physics".</li>
+                    <li>Nobel Prize winner in Chemistry (1908).</li>
+                    <li>He proposed the <strong>Nuclear Model</strong> of the atom in 1911.</li>
+                    <li>His experiment was performed by his students, <strong>Hans Geiger</strong> and <strong>Ernest Marsden</strong>.</li>
+                </ul>
             </div>
         </div>
     </div>
 
-    <!-- SLIDE 6: Radioactivity Context -->
+    <!-- SLIDE 6: Experiment Intro -->
     <div class="slide" id="slide-6">
-        <h2>Discovery of Radioactivity</h2>
-        <p>To understand the experiment, we must know about <strong>Alpha Particles</strong>.</p>
-        <div class="split-layout">
-            <div class="left-col">
-                <div class="viva-card">
-                    <div class="viva-q">What are Alpha Particles?</div>
-                    <div class="viva-a">They are positively charged particles (helium nuclei: He²⁺) emitted by radioactive elements.</div>
-                </div>
-                <p>Rutherford used Polonium (Po) as the source.</p>
-                <ul>
-                    <li><strong>Mass:</strong> Heavy (4 units)</li>
-                    <li><strong>Charge:</strong> +2 units</li>
-                    <li><strong>Speed:</strong> Very fast</li>
-                </ul>
-            </div>
-            <div class="right-col">
-                <div style="font-size: 3rem; text-align: center; color: var(--accent-color);">α</div>
-                <div style="text-align: center; font-weight: bold;">Alpha Particle Symbol</div>
-            </div>
+        <h2 class="anim-up">The Gold Foil Experiment</h2>
+        <h3 class="anim-up delay-1">Alpha Particle Scattering Experiment</h3>
+        <div class="anim-up delay-2">
+            <p>Rutherford wanted to test Thomson's model. He bombarded a very thin gold foil with fast-moving alpha (α) particles.</p>
+        </div>
+        <div class="highlight anim-up delay-3">
+            <strong>Setup:</strong> A radioactive source (Polonium) emitted alpha particles, which were directed at a thin gold foil. A fluorescent screen (Zinc Sulfide) surrounded the foil to detect flashes when particles hit it.
         </div>
     </div>
 
-    <!-- SLIDE 7: The Experiment - Setup -->
+    <!-- SLIDE 7: THE USER REQUESTED DIAGRAM -->
     <div class="slide" id="slide-7">
-        <h2>Gold Foil Experiment: The Setup</h2>
-        <div class="split-layout">
-            <div class="left-col">
-                <p>Conducted by Hans Geiger and Ernest Marsden under Rutherford.</p>
-                <ul>
-                    <li><strong>Alpha Gun:</strong> A lead block with Polonium source.</li>
-                    <li><strong>Foil:</strong> Gold foil (0.00004 cm thick, ~1000 atoms).</li>
-                    <li><strong>Screen:</strong> Zinc Sulphide (ZnS) coated circular screen. It flashes when hit by α-particles.</li>
-                    <li><strong>Vacuum:</strong> Done in a vacuum chamber to avoid air deflection.</li>
-                </ul>
+        <h2 class="anim-up">Diagram: Nucleus vs Alpha Particle</h2>
+        <p class="anim-up delay-1">Structure of the targets and the projectile.</p>
+        
+        <div class="diagram-flex anim-up delay-2 glass-card">
+            
+            <!-- LEFT: Nucleus -->
+            <div style="text-align: center;">
+                <div class="nucleus-group">
+                    <div class="p-ball p1"></div><div class="n-ball n1"></div>
+                    <div class="n-ball n2"></div><div class="p-ball p2"></div>
+                    <div class="p-ball p3"></div><div class="n-ball n3"></div>
+                </div>
+                <h3 style="margin-top: 10px; color: #333;">Nucleus</h3>
+                <p style="font-size: 0.9rem; margin:0;">(Protons + Neutrons)</p>
             </div>
-            <div class="right-col">
-                <div class="diagram-box">
-                    <div class="foil-experiment">
-                        <div class="source"></div>
-                        <div class="gold-foil"></div>
-                        <div class="zns-screen"></div>
+
+            <!-- ARROW -->
+            <div class="arrow-right">➜</div>
+
+            <!-- RIGHT: Alpha Particle -->
+            <div style="text-align: center;">
+                <div class="alpha-particle-visual">
+                    <div class="alpha-circle">
+                        <span class="alpha-plus">+</span><span class="alpha-plus">+</span>
                     </div>
                 </div>
-                <div class="caption">Schematic of the Setup</div>
+                <h3 style="margin-top: 10px; color: #e11d48;">Alpha Particle</h3>
+                <p style="font-size: 0.9rem; margin:0;">(Helium Nucleus)</p>
             </div>
+
         </div>
+
+        <p class="anim-up delay-3" style="text-align: center; font-style: italic;">The Alpha particle (++) is positively charged.</p>
     </div>
 
-    <!-- SLIDE 8: The Experiment - Animation -->
+    <!-- SLIDE 8: Detailed Alpha Particle -->
     <div class="slide" id="slide-8">
-        <h2>How the Experiment Worked</h2>
-        <div style="text-align: center; margin-bottom: 10px;">
-            <button class="btn" onclick="document.querySelectorAll('.alpha-p').forEach(e => e.style.animationPlayState = 'running')">Replay Animation</button>
-        </div>
-        <div class="diagram-box" style="height: 450px;">
-            <div class="foil-experiment">
-                <div class="source"></div>
-                <div class="gold-foil"></div>
-                <div class="zns-screen"></div>
-                <!-- Animated Particles -->
-                <div class="alpha-p p1"></div>
-                <div class="alpha-p p2"></div>
-                <div class="alpha-p p3"></div>
-                <div class="alpha-p p4"></div>
+        <h2 class="anim-up">What is an Alpha Particle?</h2>
+        <div class="split">
+            <div class="left anim-up">
+                <ul>
+                    <li class="delay-1">It is a doubly charged helium ion (He²⁺).</li>
+                    <li class="delay-2">It has <strong>2 protons</strong> and <strong>2 neutrons</strong>.</li>
+                    <li class="delay-3">Mass ≈ 4u.</li>
+                    <li class="delay-4">High energy and high speed.</li>
+                </ul>
+            </div>
+            <div class="right anim-up delay-2" style="display:flex; justify-content:center; align-items:center;">
+                <div style="text-align: center;">
+                    <div style="font-size: 80px; color: #e11d48; margin-bottom: 10px;">He²⁺</div>
+                    <div style="font-size: 24px;">(++)</div>
+                </div>
             </div>
         </div>
-        <p class="caption">Watch the different behaviors of the particles.</p>
     </div>
 
-    <!-- SLIDE 9: Observation 1 -->
+    <!-- SLIDE 9: Why Gold Foil? -->
     <div class="slide" id="slide-9">
-        <h2>Observation I: The Major Group</h2>
-        <div class="concept-box" style="background: #d4edda; border-color: #28a745; color: #155724;">
-            <h3>Most particles passed straight through.</h3>
-        </div>
-        <div class="split-layout">
-            <div class="left-col">
-                <p>Rutherford observed that a vast majority (approx 99.9%) of the α-particles went straight through the gold foil undeflected.</p>
-                <p><strong>Conclusion:</strong> Most of the space inside the atom is <span class="highlight">empty</span>.</p>
-            </div>
-            <div class="right-col">
-                <img src="https://picsum.photos/seed/space/400/300.jpg" class="stock-img" alt="Empty Space">
-                <div class="caption">Concept: Empty Space</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- SLIDE 10: Observation 2 -->
-    <div class="slide" id="slide-10">
-        <h2>Observation II: Deflection</h2>
-        <div class="concept-box" style="background: #fff3cd; border-color: #ffc107; color: #856404;">
-            <h3>Some particles were deflected by small angles.</h3>
-        </div>
-        <p>Some of the α-particles were deflected from their path by small angles.</p>
-        <p><strong>Conclusion:</strong> The positive charge of the atom is not distributed evenly (like Thomson said). It is concentrated in a small volume.</p>
-        <div class="viva-card">
-            <div class="viva-q">What causes the deflection?</div>
-            <div class="viva-a">Since like charges repel, the positive Alpha particles were repelled by the positive nucleus.</div>
-        </div>
-    </div>
-
-    <!-- SLIDE 11: Observation 3 -->
-    <div class="slide" id="slide-11">
-        <h2>Observation III: The "Bombshell"</h2>
-        <div class="concept-box" style="background: #f8d7da; border-color: #dc3545; color: #721c24;">
-            <h3>Very few particles bounced back (180°).</h3>
-        </div>
-        <p>1 out of every 12,000 particles bounced straight back towards the source.</p>
-        <div class="split-layout">
-            <div class="left-col">
-                <p><strong>Conclusion:</strong> There is a very heavy, tiny, and positively charged center inside the atom called the <strong>Nucleus</strong>.</p>
-                <p>Rutherford was shocked. He said, "It was almost as incredible as if you fired a 15-inch shell at a piece of tissue paper and it came back and hit you."</p>
-            </div>
-            <div class="right-col" style="justify-content: center;">
-                <div style="font-size: 4rem; color: var(--danger-color);">💥</div>
-                <div class="caption">Rebound Effect</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- SLIDE 12: Summary of Conclusions -->
-    <div class="slide" id="slide-12">
-        <h2>Rutherford's Conclusions</h2>
-        <table>
-            <tr>
-                <th>Observation</th>
-                <th>Inference (Conclusion)</th>
-            </tr>
-            <tr>
-                <td>Most particles pass straight.</td>
-                <td>Most of the atom is empty space.</td>
-            </tr>
-            <tr>
-                <td>Some particles deflect slightly.</td>
-                <td>Positive charge is concentrated in the center.</td>
-            </tr>
-            <tr>
-                <td>Very few bounce back (1/12000).</td>
-                <td>Volume of nucleus is very small compared to atom, but has all the mass.</td>
-            </tr>
-        </table>
-    </div>
-
-    <!-- SLIDE 13: The Rutherford Model Diagram -->
-    <div class="slide" id="slide-13">
-        <h2>The Nuclear Model (1911)</h2>
-        <div class="split-layout">
-            <div class="left-col">
-                <ul>
-                    <li><strong>Nucleus:</strong> A dense, positively charged core at the center.</li>
-                    <li><strong>Size:</strong> ~10<sup>-15</sup> m (tiny).</li>
-                    <li><strong>Electrons:</strong> Move around the nucleus in orbits at very high speeds.</li>
-                    <li><strong>Balance:</strong> The electrostatic attraction between nucleus and electron provides the centripetal force.</li>
-                </ul>
-            </div>
-            <div class="right-col">
-                <div class="diagram-box" style="background: #2c3e50;">
-                    <div class="rutherford-atom">
-                        <div class="nucleus"></div>
-                        <div class="orbit o1"><div class="electron"></div></div>
-                        <div class="orbit o2"><div class="electron"></div></div>
-                        <div class="orbit o3"><div class="electron"></div></div>
-                    </div>
-                </div>
-                <div class="caption">Rutherford's Nuclear Atom</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- SLIDE 14: Features of the Model -->
-    <div class="slide" id="slide-14">
-        <h2>Key Features</h2>
-        <ol style="margin-left: 30px; line-height: 2;">
-            <li><strong>Nucleus:</strong> Contains all the positive charge and 99.9% of the mass.</li>
-            <li><strong>Electrons:</strong> Negatively charged particles revolve in circular paths called <strong>orbits</strong>.</li>
-            <li><strong>Empty Space:</strong> Most of the atom is empty space.</li>
-            <li><strong>Size Ratio:</strong> Radius of atom ≈ 10<sup>-10</sup> m. Radius of nucleus ≈ 10<sup>-15</sup> m.</li>
-        </ol>
-        <div class="viva-card">
-            <div class="viva-q">Why is it called the Planetary Model?</div>
-            <div class="viva-a">Because electrons revolve around the nucleus like planets revolve around the sun.</div>
-        </div>
-    </div>
-
-    <!-- SLIDE 15: Limitation 1 (Stability) -->
-    <div class="slide" id="slide-15">
-        <h2>Limitation 1: Stability</h2>
-        <div class="split-layout">
-            <div class="left-col">
-                <p>According to James Clerk Maxwell's theory of electromagnetism:</p>
-                <ul>
-                    <li>An accelerating charged particle radiates energy.</li>
-                    <li>Electrons revolving in a circle are constantly accelerating.</li>
-                    <li>Therefore, electrons should <strong>continuously lose energy</strong> and spiral into the nucleus.</li>
-                </ul>
-                <p class="highlight">The atom should collapse in 10<sup>-8</sup> seconds, but atoms are stable!</p>
-            </div>
-            <div class="right-col">
-                <div style="display: flex; justify-content: center;">
-                    <div class="spiral-container">
-                        <div class="spiral-atom-nuc"></div>
-                        <div class="spiral-path"></div>
-                        <div class="spiral-e"></div>
-                    </div>
-                </div>
-                <div class="caption">Animation: Theoretical Collapse</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- SLIDE 16: Limitation 2 (Spectra) -->
-    <div class="slide" id="slide-16">
-        <h2>Limitation 2: Atomic Spectra</h2>
-        <p>Rutherford's model could not explain the arrangement of electrons in the atom.</p>
+        <h2 class="anim-up">Why Gold Foil?</h2>
         <ul>
-            <li>According to this model, if electrons continuously radiate energy, they should emit a <strong>continuous spectrum</strong> (all colors).</li>
-            <li>However, atoms emit a <strong>characteristic line spectrum</strong> (specific colored lines).</li>
+            <li class="anim-up delay-1"><strong>Malleability:</strong> Gold is the most malleable metal. It can be beaten into sheets that are only a few atoms thick (about 1000 atoms thick).</li>
+            <li class="anim-up delay-2"><strong>Ductility:</strong> It can be drawn into thin wires without breaking.</li>
+            <li class="anim-up delay-3"><strong>Reason:</strong> The foil had to be thin enough to allow alpha particles to pass through, but dense enough to have atoms to hit.</li>
         </ul>
-        <div class="concept-box">
-            <strong>Conclusion:</strong> Rutherford's model was incomplete. It was later modified by Neils Bohr.
+        <div class="highlight anim-up delay-4">
+            If the foil were thick, all particles would have been blocked!
         </div>
     </div>
 
-    <!-- SLIDE 17: Comparison Table -->
-    <div class="slide" id="slide-17">
-        <h2>Thomson vs. Rutherford</h2>
-        <table>
-            <tr>
-                <th>Feature</th>
-                <th>Thomson's Model</th>
-                <th>Rutherford's Model</th>
-            </tr>
-            <tr>
-                <td>Position of Positive Charge</td>
-                <td>Spread throughout the atom.</td>
-                <td>Concentrated in the Nucleus.</td>
-            </tr>
-            <tr>
-                <td>Nature of Atom</td>
-                <li>Solid Sphere</li>
-                <li>Mostly dense</li>
-                <td><li>Hollow</li>
-                    <li>Mostly empty space</td>
-            </tr>
-            <tr>
-                <td>Electron Stability</td>
-                <td>Stable (embedded in sphere).</td>
-                <td>Unstable (orbiting electron loses energy).</td>
-            </tr>
-        </table>
+    <!-- SLIDE 10: Observation 1 -->
+    <div class="slide" id="slide-10">
+        <h2 class="anim-up">Observation 1: Most Passed Straight</h2>
+        <div class="gold-foil-box anim-up delay-1">
+            <div class="foil-strip"></div>
+            <div class="particle-dot anim-move"></div>
+            <div class="particle-dot anim-move" style="top: 30%; animation-delay: 0.5s;"></div>
+            <div class="particle-dot anim-move" style="top: 70%; animation-delay: 1.0s;"></div>
+        </div>
+        <p class="anim-up delay-2" style="text-align: center; font-weight: bold; margin-top: 20px;">
+            "Most of the fast-moving α-particles passed straight through the gold foil."
+        </p>
+        <p class="anim-up delay-3">Meaning: Most of the space inside the atom is <strong>empty</strong>.</p>
     </div>
 
-    <!-- SLIDE 18: Modern Context -->
+    <!-- SLIDE 11: Observation 2 -->
+    <div class="slide" id="slide-11">
+        <h2 class="anim-up">Observation 2: Some were Deflected</h2>
+        <div style="height: 200px; position: relative; background: #f8fafc; border-radius: 10px; margin-bottom: 20px;" class="anim-up delay-1">
+            <!-- Visual approximation of deflection -->
+            <div style="position:absolute; left: 10px; top: 40%; width: 10px; height: 10px; background: #e11d48; border-radius:50%;"></div>
+            <svg style="position:absolute; width:100%; height:100%;">
+                <path d="M 50 80 Q 300 80 600 20" stroke="#e11d48" stroke-width="2" fill="none" />
+                <path d="M 50 120 Q 300 120 600 180" stroke="#e11d48" stroke-width="2" fill="none" />
+            </svg>
+            <div style="position:absolute; left: 50%; top: 20%; width: 4px; height: 60%; background: gold;"></div>
+        </div>
+        <p class="anim-up delay-2"><strong>Result:</strong> Some of the α-particles were deflected by small angles.</p>
+        <p class="anim-up delay-3">Meaning: The positive charge of the atom is not spread out evenly, but is concentrated in a small volume.</p>
+    </div>
+
+    <!-- SLIDE 12: Observation 3 -->
+    <div class="slide" id="slide-12">
+        <h2 class="anim-up">Observation 3: Very Few Rebounded</h2>
+        <div style="height: 200px; position: relative; background: #f8fafc; border-radius: 10px; margin-bottom: 20px;" class="anim-up delay-1">
+            <div style="position:absolute; left: 50%; top: 20%; width: 4px; height: 60%; background: gold;"></div>
+            <svg style="position:absolute; width:100%; height:100%;">
+                <path d="M 50 100 L 290 100" stroke="#e11d48" stroke-width="2" fill="none" />
+                <path d="M 290 100 L 50 100" stroke="#e11d48" stroke-width="2" fill="none" stroke-dasharray="5,5" />
+                <text x="310" y="105" fill="#e11d48" font-size="14">Bounced Back!</text>
+            </svg>
+        </div>
+        <p class="anim-up delay-2"><strong>Result:</strong> One out of every 12000 particles appeared to rebound.</p>
+        <p class="anim-up delay-3">Meaning: There is a very small, massive, positively charged center inside the atom (The Nucleus).</p>
+    </div>
+
+    <!-- SLIDE 13: Conclusion 1 -->
+    <div class="slide" id="slide-13">
+        <h2 class="anim-up">Conclusion 1: The Nucleus</h2>
+        <div class="highlight anim-up">
+            <h3>Positive Charge is Concentrated</h3>
+        </div>
+        <ul style="list-style-type: decimal; font-size: 1.3rem; margin-top: 30px;">
+            <li class="anim-up delay-1">The positive charge and most of the mass of the atom were concentrated in a very small region.</li>
+            <li class="anim-up delay-2">Rutherford named this region the <strong>NUCLEUS</strong>.</li>
+        </ul>
+    </div>
+
+    <!-- SLIDE 14: Conclusion 2 -->
+    <div class="slide" id="slide-14">
+        <h2 class="anim-up">Conclusion 2: Size of Nucleus</h2>
+        <div class="anim-up">
+            <p>The nucleus is very small compared to the size of the atom.</p>
+        </div>
+        <div class="split anim-up delay-1">
+            <div class="glass-card" style="background: #1e3a8a; color: white; padding: 20px; border-radius: 10px; text-align: center;">
+                <h1 style="color: white;">10<sup>-15</sup> m</h1>
+                <p>Radius of Nucleus</p>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: center; font-size: 3rem; color: #333;">
+                &lt;&lt;&lt;
+            </div>
+            <div class="glass-card" style="background: #c0392b; color: white; padding: 20px; border-radius: 10px; text-align: center;">
+                <h1 style="color: white;">10<sup>-10</sup> m</h1>
+                <p>Radius of Atom</p>
+            </div>
+        </div>
+        <p class="anim-up delay-2" style="text-align: center; margin-top: 20px;">The atom is mostly empty space!</p>
+    </div>
+
+    <!-- SLIDE 15: Conclusion 3 -->
+    <div class="slide" id="slide-15">
+        <h2 class="anim-up">Conclusion 3: Electrons</h2>
+        <div class="highlight anim-up">
+            <p>Electrons revolve around the nucleus in circular paths called <strong>ORBITS</strong>.</p>
+        </div>
+        <p class="anim-up delay-1">
+            The electrostatic attraction between the positively charged nucleus and negatively charged electrons holds the atom together (provides centripetal force).
+        </p>
+    </div>
+
+    <!-- SLIDE 16: Rutherford's Model Features -->
+    <div class="slide" id="slide-16">
+        <h2 class="anim-up">Features of Rutherford's Model</h2>
+        <ol style="font-size: 1.2rem; margin-left: 30px;">
+            <li class="anim-up delay-1">The positively charged center is the <strong>Nucleus</strong>.</li>
+            <li class="anim-up delay-2">The Nucleus contains nearly all the mass of the atom.</li>
+            <li class="anim-up delay-3">Electrons revolve around the nucleus in orbits.</li>
+            <li class="anim-up delay-4">The size of the nucleus is very small compared to the atom (10⁵ times smaller).</li>
+        </ol>
+    </div>
+
+    <!-- SLIDE 17: Drawbacks -->
+    <div class="slide" id="slide-17">
+        <h2 class="anim-up">Drawbacks of the Model</h2>
+        <div class="highlight anim-up" style="border-color: #c0392b; background: #fff1f2;">
+            <h3>The Stability Problem</h3>
+        </div>
+        <p class="anim-up delay-1">
+            According to Maxwell's theory of electromagnetism, any charged particle in circular motion radiates energy.
+        </p>
+        <p class="anim-up delay-2">
+            <strong>Issue:</strong> The electron should lose energy, spiral inwards, and collapse into the nucleus. But atoms are stable!
+        </p>
+        <p class="anim-up delay-3">
+            <strong>Issue 2:</strong> Could not explain the line spectra of hydrogen.
+        </p>
+    </div>
+
+    <!-- SLIDE 18: Comparison -->
     <div class="slide" id="slide-18">
-        <h2>From Rutherford to Modern Physics</h2>
-        <p>While Rutherford was wrong about the electron orbits (they don't crash), he was right about the <strong>Nucleus</strong>.</p>
-        <div class="split-layout">
-            <div class="left-col">
-                <h3>Timeline after Rutherford:</h3>
-                <ul>
-                    <li><strong>1913 - Niels Bohr:</strong> Solved the stability issue by introducing quantized orbits.</li>
-                    <li><strong>1932 - James Chadwick:</strong> Discovered the <strong>Neutron</strong> inside the nucleus.</li>
-                    <li><strong>Modern Day:</strong> Wave-mechanical model (Electron clouds).</li>
-                </ul>
-            </div>
-            <div class="right-col">
-                <img src="https://picsum.photos/seed/quantum/400/300.jpg" class="stock-img" alt="Modern Atom">
-            </div>
+        <h2 class="anim-up">Comparison: Thomson vs Rutherford</h2>
+        <div style="overflow-x:auto;">
+        <table style="width: 100%; border-collapse: collapse; margin-top: 20px;" class="anim-up">
+            <tr style="background: #8e44ad; color: white;">
+                <th style="padding: 10px;">Feature</th>
+                <th style="padding: 10px;">Thomson</th>
+                <th style="padding: 10px;">Rutherford</th>
+            </tr>
+            <tr style="background: #f8f9fa;">
+                <td style="padding: 10px; border: 1px solid #ddd;">Positive Charge</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">Spread evenly</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">Concentrated in Nucleus</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid #ddd;">Electrons</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">Embedded</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">Revolve in Orbits</td>
+            </tr>
+            <tr style="background: #f8f9fa;">
+                <td style="padding: 10px; border: 1px solid #ddd;">Based on</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">Discovery of e⁻</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">Gold Foil Experiment</td>
+            </tr>
+        </table>
         </div>
     </div>
 
     <!-- SLIDE 19: Viva Questions -->
     <div class="slide" id="slide-19">
-        <h2>Viva Voce Questions</h2>
-        <div style="display: grid; gap: 15px; grid-template-columns: 1fr 1fr;">
+        <h2 class="anim-up">Viva Questions</h2>
+        <div class="anim-up delay-1" style="height: 350px; overflow-y: auto; padding-right: 10px;">
             <div class="viva-card">
-                <div class="viva-q">Q: Which element was used in the foil?</div>
-                <div class="viva-a">A: Gold (Au) due to its high malleability.</div>
+                <div class="viva-q">Q1: Why were alpha particles used?</div>
+                <div class="viva-ans">A: They are heavy and positively charged, making them perfect for interacting with the nucleus.</div>
             </div>
             <div class="viva-card">
-                <div class="viva-q">Q: Why was the experiment conducted in a vacuum?</div>
-                <div class="viva-a">A: To avoid alpha particles colliding with air molecules.</div>
+                <div class="viva-q">Q2: What is the nucleus made of?</div>
+                <div class="viva-ans">A: Protons and Neutrons.</div>
             </div>
             <div class="viva-card">
-                <div class="viva-q">Q: What is the nature of charge on alpha particles?</div>
-                <div class="viva-a">A: Positive (+2e).</div>
+                <div class="viva-q">Q3: What is the ratio of the size of nucleus to atom?</div>
+                <div class="viva-ans">A: Approx 1 : 100,000 (10^-5).</div>
             </div>
             <div class="viva-card">
-                <div class="viva-q">Q: What are electrons revolving around the nucleus called?</div>
-                <div class="viva-a">A: Planetary electrons.</div>
+                <div class="viva-q">Q4: Who actually conducted the experiment?</div>
+                <div class="viva-ans">A: Hans Geiger and Ernest Marsden (under Rutherford).</div>
             </div>
         </div>
     </div>
 
-    <!-- SLIDE 20: Conclusion -->
+    <!-- SLIDE 20: Thank You -->
     <div class="slide title-slide" id="slide-20">
-        <h1>Thank You!</h1>
-        <p>"Science is built up of facts, as a house is with stones. But a collection of facts is no more a science than a heap of stones is a house."</p>
-        <br>
-        <div style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 10px; backdrop-filter: blur(5px);">
-            <h3>References</h3>
-            <p style="font-size: 1rem;">NCERT Science Textbook, Class 9 - Structure of the Atom</p>
-            <p style="font-size: 1rem;">Britannica Encyclopedia - Rutherford Model</p>
+        <h1 class="anim-up" style="font-size: 5rem;">Thank You!</h1>
+        <p class="anim-up delay-1" style="font-size: 1.5rem; color: #f1c40f;">Any Questions?</p>
+        <div class="anim-up delay-2" style="margin-top: 50px;">
+            <span class="ncert-badge">Class 9 Science Project</span>
         </div>
     </div>
 
-    <!-- Navigation -->
+    <div class="slide-num" id="slideNum">Slide 1 / 20</div>
     <div class="controls">
         <button class="btn" onclick="prevSlide()">Previous</button>
         <button class="btn" onclick="nextSlide()">Next</button>
     </div>
-    
-    <div class="slide-number">Slide <span id="current-slide-num">1</span> / 20</div>
-    <div class="progress-bar" id="progress"></div>
-
 </div>
 
 <script>
-    let currentSlide = 1;
-    const totalSlides = 20;
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const progressBar = document.getElementById('progressBar');
+    const slideNum = document.getElementById('slideNum');
+    const totalSlides = slides.length;
 
     function updateSlide() {
-        const slides = document.querySelectorAll('.slide');
-        slides.forEach(slide => slide.classList.remove('active'));
-        document.getElementById(`slide-${currentSlide}`).classList.add('active');
-
-        const progress = ((currentSlide - 1) / (totalSlides - 1)) * 100;
-        document.getElementById('progress').style.width = `${progress}%`;
-        document.getElementById('current-slide-num').innerText = currentSlide;
+        slides.forEach(s => {
+            s.classList.remove('active');
+        });
+        slides[currentSlide].classList.add('active');
+        
+        const progress = ((currentSlide + 1) / totalSlides) * 100;
+        progressBar.style.width = `${progress}%`;
+        slideNum.innerText = `Slide ${currentSlide + 1} / ${totalSlides}`;
     }
 
     function nextSlide() {
-        if (currentSlide < totalSlides) { currentSlide++; updateSlide(); }
+        if (currentSlide < totalSlides - 1) {
+            currentSlide++;
+            updateSlide();
+        }
     }
 
     function prevSlide() {
-        if (currentSlide > 1) { currentSlide--; updateSlide(); }
+        if (currentSlide > 0) {
+            currentSlide--;
+            updateSlide();
+        }
     }
 
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight' || e.key === 'Space') nextSlide();
+        if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
         else if (e.key === 'ArrowLeft') prevSlide();
     });
+
+    updateSlide();
 </script>
 
 </body>
