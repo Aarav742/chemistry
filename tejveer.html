@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cathode Rays - Class 9 Physics Project</title>
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #00D2D3;
+            --accent: #FF9F43;
+            --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-color: #ffffff;
+            --slide-count: 8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            height: 100vh;
+            overflow: hidden; /* Hide scrollbars for presentation mode */
+        }
+
+        /* --- Layout --- */
+        #app-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform: scale(0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 5rem;
+            z-index: 1;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+            z-index: 10;
+        }
+
+        /* --- Typography & Elements --- */
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #00D2D3, #6C63FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--secondary);
+            border-bottom: 2px solid var(--glass-border);
+            padding-bottom: 0.5rem;
+        }
+
+        p {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            max-width: 900px;
+            text-align: center;
+        }
+
+        ul {
+            list-style: none;
+            text-align: left;
+            display: inline-block;
+        }
+
+        li {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        li::before {
+            content: '⚡';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* --- Cards (Glassmorphism) --- */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            margin: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+        }
+
+        /* --- Grid Layouts --- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        /* --- Animations --- */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes beam {
+            0% { stroke-dashoffset: 100; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        @keyframes glow {
+            0% { filter: drop-shadow(0 0 2px var(--secondary)); }
+            50% { filter: drop-shadow(0 0 10px var(--secondary)); }
+            100% { filter: drop-shadow(0 0 2px var(--secondary)); }
+        }
+
+        .animate-enter {
+            animation: slideUp 0.8s ease forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        /* --- SVG Diagram Styles --- */
+        svg.diagram {
+            width: 100%;
+            height: auto;
+            max-width: 500px;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+        }
+
+        .ray-path {
+            stroke: var(--secondary);
+            stroke-width: 4;
+            stroke-dasharray: 10;
+            animation: beam 1s linear infinite;
+            filter: drop-shadow(0 0 5px var(--secondary));
+        }
+
+        .electron {
+            fill: var(--secondary);
+            animation: glow 2s infinite;
+        }
+
+        /* --- Viva Section --- */
+        .qa-pair {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--accent);
+        }
+        .question { font-weight: bold; color: var(--accent); margin-bottom: 0.5rem; display: block; }
+        .answer { color: #ddd; font-size: 1.1rem; }
+
+        /* --- Controls --- */
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+        }
+
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background: var(--secondary);
+            width: 0%;
+            transition: width 0.5s ease;
+            z-index: 100;
+        }
+
+        .slide-number {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            color: rgba(255,255,255,0.5);
+            font-size: 1rem;
+            z-index: 100;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .slide { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="slide-number" id="slideNumber">Slide 1 / 8</div>
+
+    <div id="app-container">
+
+        <!-- Slide 1: Title -->
+        <section class="slide active">
+            <div class="card animate-enter" style="text-align: center;">
+                <h1 style="font-size: 3.5rem; margin-bottom: 0.5rem;">Cathode Rays</h1>
+                <p style="font-size: 1.2rem; color: var(--secondary); margin-bottom: 2rem;">Discovery, Properties & Applications</p>
+                <img src="https://picsum.photos/seed/physics/100/100" alt="Physics Icon" style="border-radius: 50%; border: 3px solid var(--secondary); margin-bottom: 1rem;">
+                <h3>Class 9 Physics Project</h3>
+                <p style="font-size: 1rem; margin-top: 1rem;">Presented by: [Your Name] | Roll No: [Your Roll No]</p>
+            </div>
+        </section>
+
+        <!-- Slide 2: Introduction & Discovery -->
+        <section class="slide">
+            <div class="grid-2">
+                <div class="card animate-enter">
+                    <h2>The Discovery</h2>
+                    <p>In 1897, <strong>Sir J.J. Thomson</strong> discovered the existence of electrons while studying electrical discharge in gases at low pressure.</p>
+                    <p>He named these streams "Cathode Rays".</p>
+                </div>
+                <div class="card animate-enter delay-1" style="text-align: center;">
+                    <!-- SVG Illustration of J.J. Thomson / Atom -->
+                    <svg viewBox="0 0 200 200" width="250" height="250">
+                        <circle cx="100" cy="100" r="80" stroke="#6C63FF" stroke-width="2" fill="none" opacity="0.5"/>
+                        <circle cx="100" cy="100" r="40" fill="#FF9F43" />
+                        <ellipse cx="100" cy="100" rx="90" ry="20" stroke="#00D2D3" stroke-width="2" fill="none" transform="rotate(0 100 100)"/>
+                        <ellipse cx="100" cy="100" rx="90" ry="20" stroke="#00D2D3" stroke-width="2" fill="none" transform="rotate(60 100 100)"/>
+                        <ellipse cx="100" cy="100" rx="90" ry="20" stroke="#00D2D3" stroke-width="2" fill="none" transform="rotate(120 100 100)"/>
+                        <text x="100" y="220" text-anchor="middle" fill="white" font-size="16">Plum Pudding Model</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: What are Cathode Rays? -->
+        <section class="slide">
+            <div class="card animate-enter" style="max-width: 1000px;">
+                <h2>What are Cathode Rays?</h2>
+                <div style="display: flex; gap: 20px; align-items: center;">
+                    <div style="flex: 1;">
+                        <ul style="list-style: none; text-align: left;">
+                            <li style="margin-bottom: 20px; font-size: 1.6rem;">They are streams of <strong>negatively charged particles</strong> (electrons).</li>
+                            <li style="margin-bottom: 20px; font-size: 1.6rem;">Ejected from the surface of the <strong>Cathode</strong> (negative electrode).</li>
+                            <li style="margin-bottom: 20px; font-size: 1.6rem;">They travel in a <strong>straight line</strong> towards the Anode.</li>
+                            <li style="margin-bottom: 20px; font-size: 1.6rem;">They are visible only when they strike a fluorescent material.</li>
+                        </ul>
+                    </div>
+                    <div style="flex: 1;">
+                        <!-- Icon representing negative charge -->
+                        <div style="font-size: 8rem; color: var(--secondary); animation: float 3s infinite ease-in-out;">-</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Properties (NCERT Style) -->
+        <section class="slide">
+            <h2 class="animate-enter">Properties of Cathode Rays</h2>
+            <div class="grid-3">
+                <div class="card animate-enter delay-1">
+                    <h3>Travel Straight</h3>
+                    <p>Cast sharp shadows of objects placed in their path.</p>
+                </div>
+                <div class="card animate-enter delay-2">
+                    <h3>Negatively Charged</h3>
+                    <p>Deflected towards the positive plate in an electric field.</p>
+                </div>
+                <div class="card animate-enter delay-3">
+                    <h3>Mechanical Energy</h3>
+                    <p>Can rotate a light paddle wheel (kinetic energy).</p>
+                </div>
+                <div class="card animate-enter delay-1">
+                    <h3>Heating Effect</h3>
+                    <p>When they strike a metal, the metal gets heated.</p>
+                </div>
+                <div class="card animate-enter delay-2">
+                    <h3>Ionization</h3>
+                    <p>Ionize the gas through which they pass.</p>
+                </div>
+                <div class="card animate-enter delay-3">
+                    <h3>Independent of Material</h3>
+                    <p>Same for all cathode materials, indicating a common particle (e⁻).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Diagram Explanation (Animated) -->
+        <section class="slide">
+            <div class="card animate-enter" style="width: 100%; max-width: 1000px;">
+                <h2>Cathode Ray Tube (CRT) Experiment</h2>
+                <div style="display: flex; justify-content: center; margin-top: 2rem;">
+                    <!-- Detailed SVG Diagram -->
+                    <svg viewBox="0 0 600 300" class="diagram">
+                        <!-- Glass Tube Outline -->
+                        <path d="M 50 150 Q 50 50 150 50 L 450 50 Q 550 50 550 150 L 550 150 Q 550 250 450 250 L 150 250 Q 50 250 50 150 Z" 
+                              fill="rgba(255,255,255,0.05)" stroke="#ffffff" stroke-width="3"/>
+                        
+                        <!-- Vacuum Pump indication -->
+                        <text x="70" y="270" fill="#aaa" font-size="14">Vacuum / Low Pressure</text>
+
+                        <!-- High Voltage Supply -->
+                        <rect x="50" y="100" width="30" height="100" fill="#333" stroke="#fff" />
+                        <text x="35" y="150" fill="#fff" font-size="20" transform="rotate(-90 35 150)">HV Supply</text>
+
+                        <!-- Cathode (-) -->
+                        <circle cx="100" cy="150" r="20" fill="#FF5252" />
+                        <text x="100" y="190" text-anchor="middle" fill="#FF5252" font-weight="bold">(-) Cathode</text>
+
+                        <!-- Anode (+) -->
+                        <circle cx="250" cy="150" r="15" fill="#4CAF50" />
+                        <text x="250" y="190" text-anchor="middle" fill="#4CAF50" font-weight="bold">(+) Anode</text>
+
+                        <!-- Fluorescent Screen -->
+                        <rect x="500" y="80" width="10" height="140" fill="#00D2D3" />
+                        <text x="530" y="150" fill="#00D2D3" font-size="16">Screen</text>
+
+                        <!-- The Ray (Animated) -->
+                        <line x1="120" y1="150" x2="500" y2="150" class="ray-path" />
+
+                        <!-- Electrons flowing -->
+                        <circle cx="0" cy="0" r="5" fill="#fff">
+                            <animateMotion dur="1s" repeatCount="indefinite" path="M 120 150 L 500 150" />
+                        </circle>
+                    </svg>
+                </div>
+                <p style="margin-top: 1rem; font-size: 1.1rem;">
+                    <strong>Explanation:</strong> A high voltage is applied between the cathode and anode inside a sealed tube containing gas at low pressure. Electrons are ejected from the cathode and accelerate towards the anode, appearing as a glowing beam.
+                </p>
+            </div>
+        </section>
+
+        <!-- Slide 6: Maltese Cross Experiment (Extra Diagram) -->
+        <section class="slide">
+            <div class="grid-2">
+                <div class="card animate-enter">
+                    <h2>Maltese Cross Experiment</h2>
+                    <p>This experiment proved that cathode rays travel in <strong>straight lines</strong>.</p>
+                    <p>A cross (Maltese cross) is placed in the path of the rays. A sharp shadow of the cross appears on the fluorescent screen, proving the rays cannot bend around the object.</p>
+                </div>
+                <div class="card animate-enter delay-1">
+                    <!-- SVG of Maltese Cross -->
+                    <svg viewBox="0 0 300 300" width="300" height="300" style="margin: 0 auto;">
+                        <!-- Tube outline simplified -->
+                        <rect x="20" y="50" width="260" height="200" rx="20" fill="rgba(255,255,255,0.05)" stroke="#fff" stroke-width="2"/>
+                        
+                        <!-- Cathode -->
+                        <rect x="30" y="140" width="20" height="20" fill="#FF5252" />
+                        
+                        <!-- Rays -->
+                        <line x1="50" y1="150" x2="270" y2="150" stroke="#00D2D3" stroke-width="2" stroke-dasharray="5" />
+
+                        <!-- Cross Object -->
+                        <g transform="translate(150, 150)">
+                            <path d="M -20 -60 L 20 -60 L 20 -20 L 60 -20 L 60 20 L 20 20 L 20 60 L -20 60 L -20 20 L -60 20 L -60 -20 L -20 -20 Z" 
+                                  fill="#000" stroke="#fff" stroke-width="1"/>
+                        </g>
+
+                        <!-- Screen with Shadow -->
+                        <rect x="260" y="60" width="10" height="180" fill="#00D2D3" opacity="0.8"/>
+                        <path d="M 260 110 L 270 110 L 270 190 L 260 190 Z" fill="#000" /> <!-- Shadow -->
+                        <text x="150" y="280" text-anchor="middle" fill="#fff" font-size="14">Sharp Shadow formed</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Applications -->
+        <section class="slide">
+            <h2 class="animate-enter">Applications of Cathode Rays</h2>
+            <div class="grid-3" style="margin-top: 2rem;">
+                <div class="card animate-enter delay-1">
+                    <h3>📺 Old TVs & Monitors</h3>
+                    <p>CRTs were used in television sets and computer monitors to display images by controlling the beam's direction.</p>
+                </div>
+                <div class="card animate-enter delay-2">
+                    <h3>📈 Oscilloscopes</h3>
+                    <p>Used to visualize electrical signals. The beam deflects vertically and horizontally to draw waveforms.</p>
+                </div>
+                <div class="card animate-enter delay-3">
+                    <h3>💡 X-Rays</h3>
+                    <p>When cathode rays strike heavy metals like tungsten, X-rays are produced (discovered by Roentgen).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: Viva Questions & Answers -->
+        <section class="slide">
+            <div class="card animate-enter" style="width: 100%; max-width: 900px;">
+                <h2 style="color: var(--accent);">Viva Questions & Answers</h2>
+                
+                <div style="column-count: 2; column-gap: 2rem; margin-top: 1rem;">
+                    <div class="qa-pair">
+                        <span class="question">Q1: Who discovered cathode rays?</span>
+                        <span class="answer">A: Sir J.J. Thomson in 1897.</span>
+                    </div>
+                    
+                    <div class="qa-pair">
+                        <span class="question">Q2: What is the nature of the charge on cathode rays?</span>
+                        <span class="answer">A: They are negatively charged (electrons).</span>
+                    </div>
+
+                    <div class="qa-pair">
+                        <span class="question">Q3: Why is the tube evacuated?</span>
+                        <span class="answer">A: To reduce collisions between electrons and gas molecules.</span>
+                    </div>
+
+                    <div class="qa-pair">
+                        <span class="question">Q4: What happens when a magnetic field is applied?</span>
+                        <span class="answer">A: The rays get deflected perpendicular to the magnetic field.</span>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <h3 style="color: var(--secondary);">Thank You!</h3>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="controls">
+        <button class="btn" onclick="prevSlide()">❮ Previous</button>
+        <button class="btn" onclick="nextSlide()">Next ❯</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progressBar');
+        const slideNumberDisplay = document.getElementById('slideNumber');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            // Wrap around logic
+            if (index >= totalSlides) currentSlide = 0;
+            else if (index < 0) currentSlide = totalSlides - 1;
+            else currentSlide = index;
+
+            // Remove active class from all
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+                // Reset animations by removing and re-adding logic if needed, 
+                // but CSS animation on .active usually works best for one-time play.
+                // For replay effect, we could clone replace, but simple hide/show is standard.
+            });
+
+            // Add active class to current
+            slides[currentSlide].classList.add('active');
+
+            // Update Progress
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = `${progress}%`;
+
+            // Update Counter
+            slideNumberDisplay.textContent = `Slide ${currentSlide + 1} / ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>

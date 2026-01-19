@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thomson's Model of Atom - Class 9 Project</title>
+    <style>
+        /* --- IMPORT FONTS --- */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Fredoka+One&display=swap');
+
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --text-light: #ffffff;
+            --text-dim: #cbd5e1;
+            --danger: #ef476f;
+            --success: #06d6a0;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --glass: rgba(255, 255, 255, 0.1);
+            --border-glow: 0 0 20px rgba(76, 201, 240, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-light);
+            overflow: hidden; /* Prevent scrolling, slides handle it */
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* --- BACKGROUND PARTICLES ANIMATION --- */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: radial-gradient(var(--glass) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.3;
+        }
+
+        /* --- SLIDE CONTAINER --- */
+        .presentation-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* --- INDIVIDUAL SLIDE --- */
+        .slide {
+            position: absolute;
+            width: 90%;
+            height: 85%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            padding: 3rem;
+            opacity: 0;
+            transform: translateY(50px) scale(0.9);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            display: flex;
+            z-index: 20;
+            border-color: var(--accent);
+            box-shadow: var(--border-glow);
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3.5rem;
+            background: linear-gradient(to right, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--glass);
+            padding-bottom: 0.5rem;
+        }
+
+        p {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+        }
+
+        ul {
+            list-style: none;
+            margin-left: 1rem;
+        }
+
+        li {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        li::before {
+            content: '➤';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* --- CONTENT LAYOUTS --- */
+        .split-content {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            height: 100%;
+        }
+
+        .text-col {
+            flex: 1;
+            height: 100%;
+            overflow-y: auto;
+            padding-right: 1rem;
+        }
+
+        /* Custom Scrollbar for text */
+        .text-col::-webkit-scrollbar {
+            width: 8px;
+        }
+        .text-col::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        .visual-col {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0,0,0,0.2);
+            border-radius: 15px;
+            height: 100%;
+            position: relative;
+        }
+
+        /* --- THOMSON MODEL ANIMATION (CSS ART) --- */
+        .atom-container {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ff6b6b, #8a1c1c); /* Positive Sphere */
+            box-shadow: 0 0 30px rgba(255, 107, 107, 0.4);
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Label for Positive Sphere */
+        .atom-container::after {
+            content: '+';
+            font-size: 4rem;
+            color: rgba(255,255,255,0.2);
+            font-family: 'Fredoka One', cursive;
+        }
+
+        .electron {
+            width: 20px;
+            height: 20px;
+            background: #4cc9f0;
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: 0 0 10px #4cc9f0;
+            animation: vibrate 2s infinite linear;
+        }
+
+        /* Electron positions within the sphere */
+        .e1 { top: 20%; left: 30%; animation-delay: 0s; }
+        .e2 { top: 70%; left: 60%; animation-delay: 0.5s; }
+        .e3 { top: 40%; left: 70%; animation-delay: 1s; }
+        .e4 { top: 60%; left: 20%; animation-delay: 1.5s; }
+        .e5 { top: 30%; left: 80%; animation-delay: 0.2s; }
+
+        @keyframes vibrate {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(3px, -3px); }
+            50% { transform: translate(-3px, 3px); }
+            75% { transform: translate(3px, 3px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* --- DIAGRAM LEGEND --- */
+        .legend {
+            margin-top: 20px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        .dot { width: 15px; height: 15px; border-radius: 50%; display: inline-block; }
+        .dot.red { background: #ff6b6b; box-shadow: 0 0 5px #ff6b6b; }
+        .dot.blue { background: #4cc9f0; box-shadow: 0 0 5px #4cc9f0; }
+
+        /* --- VIVA Q&A SECTION --- */
+        .viva-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        .q-card {
+            background: rgba(255,255,255,0.05);
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            border-left: 4px solid var(--accent);
+            transition: background 0.3s;
+        }
+        .q-card:hover { background: rgba(255,255,255,0.1); }
+        .question { font-weight: bold; font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-light); }
+        .answer {
+            display: none;
+            color: var(--success);
+            font-size: 1rem;
+            padding-left: 10px;
+            border-left: 2px solid rgba(255,255,255,0.1);
+            margin-top: 5px;
+        }
+        .q-card.open .answer { display: block; animation: fadeIn 0.5s; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- CONTROLS --- */
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+            background: rgba(0,0,0,0.5);
+            padding: 10px 20px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn {
+            background: none;
+            border: 1px solid var(--glass);
+            color: var(--text-light);
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.5s ease;
+            z-index: 101;
+        }
+
+        /* --- ANIMATION UTILITIES --- */
+        .fade-in-up { animation: fadeInUp 0.8s forwards; opacity: 0; transform: translateY(20px); }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.5rem; }
+            .split-content { flex-direction: column; }
+            .slide { padding: 1.5rem; overflow-y: auto; }
+            .atom-container { width: 200px; height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles"></div>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <main class="presentation-container">
+
+        <!-- SLIDE 1: Title -->
+        <section class="slide active" id="slide1">
+            <div style="text-align: center;">
+                <h1 style="font-size: 4rem; margin-bottom: 0;">THOMSON'S MODEL</h1>
+                <h2 style="border: none; margin-bottom: 2rem; color: var(--accent);">OF THE ATOM</h2>
+                <div class="fade-in-up delay-1">
+                    <p style="font-size: 1.5rem;">Class 9 Physics Project</p>
+                    <p style="color: var(--text-dim);">Structure of the Atom</p>
+                </div>
+                <div class="fade-in-up delay-2" style="margin-top: 3rem;">
+                    <p>Presented By: <span class="highlight">[Your Name]</span></p>
+                    <p>Roll No: <span class="highlight">[Your Roll No]</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: Introduction & Discovery -->
+        <section class="slide" id="slide2">
+            <h2 class="fade-in-up">The Discovery of the Electron</h2>
+            <div class="split-content">
+                <div class="text-col fade-in-up delay-1">
+                    <p>Before understanding the model, we must understand the discovery of the fundamental particle: <strong>The Electron</strong>.</p>
+                    <ul>
+                        <li><strong>Scientist:</strong> J.J. Thomson (1897).</li>
+                        <li><strong>Experiment:</strong> Cathode Ray Tube (CRT) Experiment.</li>
+                        <li><strong>Observation:</strong> Rays were deflected towards the positive plate.</li>
+                        <li><strong>Conclusion:</strong> Atoms contain tiny, negatively charged particles called <strong>Electrons</strong>.</li>
+                    </ul>
+                </div>
+                <div class="visual-col fade-in-up delay-2">
+                    <!-- Simple CSS CRT representation -->
+                    <div style="width: 80%; height: 200px; border: 2px solid white; border-radius: 10px; position: relative; background: rgba(255,255,255,0.05);">
+                        <div style="position: absolute; left: 10px; top: 45%; width: 20px; height: 10px; background: #ccc;" title="Cathode"></div>
+                        <div style="position: absolute; right: 10px; top: 45%; width: 20px; height: 10px; background: #ccc;" title="Anode"></div>
+                        <div style="position: absolute; top: 40%; left: 40%; width: 20px; height: 20px; background: red; border-radius: 50%; opacity: 0.5;">+</div>
+                        <div style="position: absolute; bottom: 40%; left: 40%; width: 20px; height: 20px; background: blue; border-radius: 50%; opacity: 0.5;">-</div>
+                        <div style="position: absolute; top: 50%; left: 35%; width: 30%; height: 4px; background: #4cc9f0; box-shadow: 0 0 10px #4cc9f0; transform: rotate(-10deg);"></div>
+                    </div>
+                    <p style="text-align: center; margin-top: 10px; font-size: 0.9rem;">Cathode Ray Deflection</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: The Plum Pudding Model -->
+        <section class="slide" id="slide3">
+            <h2 class="fade-in-up">Thomson's Model of Atom</h2>
+            <div class="split-content">
+                <div class="text-col fade-in-up delay-1">
+                    <p>J.J. Thomson proposed the first model of the atom.</p>
+                    <h3 style="color: var(--accent); margin-top: 1rem;">The Main Idea:</h3>
+                    <p>An atom consists of a <strong>positively charged sphere</strong> and the <strong>electrons are embedded in it</strong>.</p>
+                    <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; margin-top: 1rem; border-left: 3px solid var(--success);">
+                        <p style="margin:0;"><strong>Analogy:</strong><br>
+                        It compared the atom to a <span class="highlight">Watermelon</span> or a <span class="highlight">Plum Pudding</span>.</p>
+                        <ul style="margin-top: 10px;">
+                            <li>Red part = Positive charge</li>
+                            <li>Seeds = Electrons</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="visual-col fade-in-up delay-2">
+                    <!-- The Animated Atom -->
+                    <div class="atom-container">
+                        <div class="electron e1"></div>
+                        <div class="electron e2"></div>
+                        <div class="electron e3"></div>
+                        <div class="electron e4"></div>
+                        <div class="electron e5"></div>
+                    </div>
+                    <div class="legend">
+                        <div class="legend-item"><span class="dot red"></span> Positive Sphere</div>
+                        <div class="legend-item"><span class="dot blue"></span> Electrons</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: NCERT Style Postulates -->
+        <section class="slide" id="slide4">
+            <h2 class="fade-in-up">Main Postulates (NCERT)</h2>
+            <div style="display: flex; justify-content: center; width: 100%;">
+                <ul style="width: 80%; font-size: 1.4rem;" class="fade-in-up delay-1">
+                    <li style="margin-bottom: 2rem;">An atom is a <strong>neutral</strong> particle.</li>
+                    <li style="margin-bottom: 2rem;">The positive and negative charges in an atom are <strong>equal in magnitude</strong>.</li>
+                    <li style="margin-bottom: 2rem;">The mass of an atom is distributed throughout the atom (unlike the nucleus model).</li>
+                    <li style="margin-bottom: 2rem;">Electrons can move freely inside the positively charged sphere (like plums in a pudding).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: Diagram Explanation (Extra) -->
+        <section class="slide" id="slide5">
+            <h2 class="fade-in-up">Diagram Explanation</h2>
+            <div class="split-content">
+                <div class="visual-col fade-in-up" style="flex: 0.6;">
+                     <!-- Static detailed version for explanation -->
+                     <div class="atom-container" style="animation: none;">
+                        <div class="electron e1"></div>
+                        <div class="electron e2"></div>
+                        <div class="electron e3"></div>
+                        <div class="electron e4"></div>
+                    </div>
+                </div>
+                <div class="text-col fade-in-up delay-1" style="flex: 0.4;">
+                    <h3 style="color: var(--accent);">Visual Breakdown:</h3>
+                    <p><strong>1. The Big Red Sphere:</strong><br>Represents the entire atom which carries a <strong>positive charge</strong>. In Thomson's model, this positive charge was fluid-like.</p>
+                    <p><strong>2. The Small Blue Dots:</strong><br>Represent the <strong>electrons</strong>. They are scattered randomly within the sphere.</p>
+                    <p><strong>Why this arrangement?</strong><br>Since opposite charges attract, the electrons are held inside by the positive charge, keeping the atom stable and neutral.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: Merits -->
+        <section class="slide" id="slide6">
+            <h2 class="fade-in-up" style="color: var(--success);">Merits of the Model</h2>
+            <div class="fade-in-up delay-1">
+                <ul>
+                    <li>It was the first model to suggest that atoms are not indivisible (as Dalton said) but contain subatomic particles.</li>
+                    <li>It successfully explained the <strong>electrical neutrality</strong> of the atom.</li>
+                    <li>It explained the existence of <strong>isotopes</strong> (atoms of same element with different mass) to some extent.</li>
+                    <li>It was a crucial step in the history of atomic physics, moving science forward.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: Limitations -->
+        <section class="slide" id="slide7">
+            <h2 class="fade-in-up" style="color: var(--danger);">Limitations of the Model</h2>
+            <div class="split-content">
+                <div class="text-col fade-in-up delay-1">
+                    <p>Despite being a breakthrough, Thomson's model could not explain certain experimental results.</p>
+                    <ul style="color: #ffadad;">
+                        <li><strong>Rutherford's Scattering Experiment:</strong> It showed that most of the space in an atom is empty, and all positive charge is concentrated in a tiny center (Nucleus).</li>
+                        <li><strong>Contradiction:</strong> Thomson's model said positive charge was spread everywhere. This was proven wrong.</li>
+                        <li><strong>Stability:</strong> Classical physics suggested electrons should lose energy and spiral into the center, which this model didn't address.</li>
+                    </ul>
+                </div>
+                <div class="visual-col fade-in-up delay-2">
+                    <div style="font-size: 5rem;">❌</div>
+                    <p style="text-align: center; color: var(--danger); font-weight: bold;">Replaced by<br>Rutherford's Model</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: Viva Questions -->
+        <section class="slide" id="slide8">
+            <h2 class="fade-in-up">Viva Voce (Q&A)</h2>
+            <p style="text-align: center; font-size: 0.9rem; color: var(--accent);">Click on a question to reveal the answer</p>
+            <div class="viva-container fade-in-up delay-1" style="width: 90%; margin: 0 auto;">
+                
+                <div class="q-card" onclick="toggleViva(this)">
+                    <div class="question">Q1: Who proposed the Plum Pudding model?</div>
+                    <div class="answer">Ans: J.J. Thomson in 1904.</div>
+                </div>
+
+                <div class="q-card" onclick="toggleViva(this)">
+                    <div class="question">Q2: What is the other name for Thomson's model?</div>
+                    <div class="answer">Ans: The Watermelon Model.</div>
+                </div>
+
+                <div class="q-card" onclick="toggleViva(this)">
+                    <div class="question">Q3: What are the 'seeds' in the watermelon analogy?</div>
+                    <div class="answer">Ans: Electrons.</div>
+                </div>
+
+                <div class="q-card" onclick="toggleViva(this)">
+                    <div class="question">Q4: Why was this model rejected?</div>
+                    <div class="answer">Ans: It could not explain Rutherford's gold foil experiment which proved a heavy nucleus exists.</div>
+                </div>
+
+                <div class="q-card" onclick="toggleViva(this)">
+                    <div class="question">Q5: What is the charge of an electron?</div>
+                    <div class="answer">Ans: Negative (-1.6 x 10^-19 C).</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SLIDE 9: Conclusion -->
+        <section class="slide" id="slide9">
+            <div style="text-align: center;">
+                <h1 class="fade-in-up">Thank You!</h1>
+                <p class="fade-in-up delay-1" style="font-size: 1.5rem; color: var(--text-dim);">Any Questions?</p>
+                
+                <div class="fade-in-up delay-2" style="margin-top: 3rem; display: inline-block; text-align: left; background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 15px;">
+                    <h3 style="color: var(--accent); margin-bottom: 1rem;">Bibliography</h3>
+                    <p style="font-size: 0.9rem; margin: 0;">• NCERT Science Textbook for Class 9</p>
+                    <p style="font-size: 0.9rem; margin: 0;">• Britannica Encyclopedia</p>
+                    <p style="font-size: 0.9rem; margin: 0;">• Physics Classroom Tutorials</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- NAVIGATION CONTROLS -->
+    <div class="controls">
+        <button class="btn" onclick="changeSlide(-1)">❮ Prev</button>
+        <span style="display: flex; align-items: center; font-size: 0.8rem; color: #aaa;" id="slideCounter">1 / 9</span>
+        <button class="btn" onclick="changeSlide(1)">Next ❯</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progressBar');
+        const counter = document.getElementById('slideCounter');
+        const totalSlides = slides.length;
+
+        // Initialize
+        updateSlideDisplay();
+
+        function changeSlide(direction) {
+            // Remove active class from current
+            slides[currentSlide].classList.remove('active');
+
+            // Calculate new index
+            currentSlide += direction;
+
+            // Loop logic
+            if (currentSlide < 0) {
+                currentSlide = totalSlides - 1;
+            } else if (currentSlide >= totalSlides) {
+                currentSlide = 0;
+            }
+
+            // Add active class to new slide
+            slides[currentSlide].classList.add('active');
+            updateSlideDisplay();
+        }
+
+        function updateSlideDisplay() {
+            // Update Progress Bar
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = `${progress}%`;
+            
+            // Update Counter
+            counter.innerText = `${currentSlide + 1} / ${totalSlides}`;
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            }
+        });
+
+        // Viva Q&A Toggle Logic
+        function toggleViva(element) {
+            // Close others
+            const allCards = document.querySelectorAll('.q-card');
+            allCards.forEach(card => {
+                if(card !== element) card.classList.remove('open');
+            });
+            // Toggle clicked
+            element.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
